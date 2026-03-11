@@ -61,11 +61,11 @@ const LinkCard = ({ url, setUrls }) => {
           </h2>
 
           <a
-             href={`${window.location.origin}/${(url.custom_url || url.short_url).replace(/^\//, '')}`}
+             href={`${import.meta.env.VITE_BACKEND_URL}/${(url.custom_url || url.short_url).replace(/^\//, '')}`}
              target="_blank"
              className="text-sm sm:text-lg text-blue-400 font-semibold hover:underline break-all"
           >
-            {window.location.host}/{(url.custom_url || url.short_url).replace(/^\//, '')}
+            {import.meta.env.VITE_BACKEND_URL?.replace(/^https?:\/\//, "")}/{(url.custom_url || url.short_url).replace(/^\//, '')}
           </a>
 
           <p className="flex items-start gap-1 text-xs sm:text-sm text-gray-300 break-all">

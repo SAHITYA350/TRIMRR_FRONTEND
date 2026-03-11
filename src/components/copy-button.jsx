@@ -7,7 +7,7 @@ const CopyButton = ({ url }) => {
 
   const handleCopy = async () => {
     await navigator.clipboard.writeText(
-      `${window.location.origin}/${(url.custom_url || url.short_url).replace(/^\//, '')}`
+      `${import.meta.env.VITE_BACKEND_URL}/${(url.custom_url || url.short_url).replace(/^\//, '')}`
     );
     setCopied(true);
     setTimeout(() => setCopied(false), 1500);

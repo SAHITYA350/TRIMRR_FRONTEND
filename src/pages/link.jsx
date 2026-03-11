@@ -111,11 +111,11 @@ const Link = () => {
                 </h1>
                 
                 <a
-                  href={`${window.location.origin}/${shortLink.replace(/^\//, '')}`}
+                   href={`${import.meta.env.VITE_BACKEND_URL}/${shortLink.replace(/^\//, '')}`}
                   target="_blank"
                   className="text-2xl sm:text-3xl text-blue-400 font-bold hover:text-blue-300 transition-colors break-all" 
                 >
-                  {window.location.host}/{shortLink.replace(/^\//, '')} 
+                  {import.meta.env.VITE_BACKEND_URL?.replace(/^https?:\/\//, "")}/{shortLink.replace(/^\//, '')}
                 </a> 
               </div>
 

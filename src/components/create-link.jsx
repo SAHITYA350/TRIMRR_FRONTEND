@@ -113,7 +113,7 @@ export function CreateLink({ setUrls }) {
         <div className="space-y-4">
           <div className="flex items-center gap-2">
             <Card className="p-2 bg-gray-800 border-white/10 text-xs sm:text-sm text-gray-400 font-mono">
-              {window.location.host}
+              {import.meta.env.VITE_BACKEND_URL?.replace(/^https?:\/\//, "")}
             </Card> 
             <span className="text-gray-600">/</span>
             <Input id="customUrl" placeholder="Custom URL (Optional)" value={formValues.customUrl} onChange={handleChange} className="bg-gray-800 border-white/10" />
