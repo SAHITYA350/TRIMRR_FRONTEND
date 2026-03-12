@@ -17,7 +17,7 @@ import Error from "@/components/error";
 
 import useFetch from "@/hooks/use-fetch";
 import { signup } from "@/db/apiAuth";
-import { CircleX, LucideDelete } from "lucide-react";
+import { CircleX, LucideDelete, Eye, EyeOff } from "lucide-react";
 import { UrlState } from "@/context";
 
 const Signup = () => {
@@ -37,6 +37,7 @@ const Signup = () => {
 
   const [errors, setErrors] = useState({});
   const [previewUrl, setPreviewUrl] = useState(null);
+  const [showPassword, setShowPassword] = useState(false);
 
   const { data, error, loading, fn: fnSignup } = useFetch(signup);
 
@@ -131,7 +132,7 @@ const Signup = () => {
 
   /* -------------------- UI -------------------- */
   return (
-    <Card className="w-full max-w-md bg-gradient-to-b from-slate-900 to-slate-800 text-white">
+    <Card className="w-full bg-gradient-to-b from-slate-900 to-slate-800 text-white border-slate-700 shadow-2xl">
       <CardHeader>
         <CardTitle className="text-2xl">Signup</CardTitle>
         <CardDescription className="text-slate-400">
@@ -163,13 +164,23 @@ const Signup = () => {
         </div>
 
         {/* Password */}
-        <div>
-          <Input
-            name="password"
-            type="password"
-            placeholder="Enter password"
-            onChange={handleInputChange}
-          />
+        <div className="space-y-1">
+          <div className="relative">
+            <Input
+              name="password"
+              type={showPassword ? "text" : "password"}
+              placeholder="Enter password"
+              onChange={handleInputChange}
+              className="pr-10"
+            />
+            <button
+              type="button"
+              onClick={() => setShowPassword(!showPassword)}
+              className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white transition-colors cursor-pointer z-10 p-1"
+            >
+              {showPassword ? <EyeOff size={20} /> : <Eye size={20} />}
+            </button>
+          </div>
           {errors.password && <Error message={errors.password} />}
         </div>
 
@@ -179,33 +190,28 @@ const Signup = () => {
 
           <div className="flex items-center gap-4">
             {/* Preview */}
-            <div className="relative h-16 w-16 rounded-full overflow-hidden bg-slate-700">
-              {previewUrl ? (
-                <>
+            <div className="relative">
+              <div className="h-16 w-16 rounded-full overflow-hidden bg-slate-700 border border-slate-600">
+                {previewUrl ? (
                   <img
                     src={previewUrl}
                     alt="Preview"
                     className="h-full w-full object-cover"
                   />
-                  <button
-                    type="button"
-                    onClick={removeProfilePic}
-                    className="
-    absolute top-0.5 left-0.5 right-1
-    h-15 w-15 rounded-full animate-pulse cursor-pointer
-   text-[#ffffff] text-5xl
-    flex items-center justify-center
-    shadow-md hover:bg-transparent
-  "
-                  >
-                    <CircleX />
-                  </button>
-
-                </>
-              ) : (
-                <span className="flex h-full items-center justify-center text-xs text-slate-400">
-                  No Image
-                </span>
+                ) : (
+                  <span className="flex h-full items-center justify-center text-xs text-slate-400">
+                    No Image
+                  </span>
+                )}
+              </div>
+              {previewUrl && (
+                <button
+                  type="button"
+                  onClick={removeProfilePic}
+                  className="absolute -top-1.5 -right-1.5 bg-red-500 text-white rounded-full p-1 shadow-lg hover:bg-red-600 transition-colors cursor-pointer z-20 border border-white/20"
+                >
+                  <CircleX size={14} />
+                </button>
               )}
             </div>
 
@@ -234,8 +240,8 @@ const Signup = () => {
       </CardContent>
 
       <CardFooter>
-        <Button onClick={handleSignup} disabled={loading} className="cursor-pointer">
-          {loading ? <BeatLoader size={10} color="black" /> : "Create Account"}
+        <Button onClick={handleSignup} disabled={loading} className="w-full cursor-pointer h-11 text-lg font-semibold bg-blue-600 hover:bg-blue-500 transition-all shadow-lg hover:shadow-blue-500/20">
+          {loading ? <BeatLoader size={10} color="white" /> : "Create Account"}
         </Button>
       </CardFooter>
     </Card>
